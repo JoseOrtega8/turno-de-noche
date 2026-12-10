@@ -76,6 +76,10 @@ Phaser está en `lib/phaser.min.js` con una versión fija (4.2.1). No lo actuali
 
 ## 📸 Capturas
 
+<img width="2325" height="1297" alt="Captura de pantalla 2026-12-09 190545" src="https://github.com/user-attachments/assets/e2fe0f53-1ee4-4ba6-995d-4fe288d4bd7d" />
+<img width="1407" height="1277" alt="Captura de pantalla 2026-12-09 190528" src="https://github.com/user-attachments/assets/bb0be54c-ccb8-46e6-9ed4-a7256ff7d1fb" />
+<img width="1561" height="1061" alt="Captura de pantalla 2026-12-09 190356" src="https://github.com/user-attachments/assets/c75c2ea9-2d78-456f-9479-fbb0924f5875" />
+<img width="1316" height="1018" alt="Captura de pantalla 2026-12-09 190304" src="https://github.com/user-attachments/assets/d8f729bb-2767-4ceb-98c3-cf62e63d97dc" />
 
 
 ## Estructura
