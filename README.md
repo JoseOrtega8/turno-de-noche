@@ -35,6 +35,20 @@ Pendiente para la versión completa: Nivel 2 (carretera, objetos de misión, esc
 
 Universidad Tecnológica de Hermosillo · Creación de Videojuegos · Maestro: Iván Chenoweth · Grupo: 10-2
 
+## 🎮 Jugar en línea
+
+👉 **[Jugar ahora](https://joseortega8.github.io/turno-de-noche/)**
+
+No necesitas instalar nada, solo un navegador moderno (Chrome, Edge o Firefox).
+
+## 📥 Descarga e instalación
+
+### Opción 1: Descargar el paquete
+1. Ve a la sección [Releases](../../releases) de este repositorio.
+2. Descarga el archivo `TurnoDeNoche-v1.0.0.zip`.
+3. Descomprime el ZIP en cualquier carpeta.
+4. Abre el archivo `index.html` con tu navegador.
+
 ## Controles
 
 | Tecla | Acción |
@@ -59,6 +73,10 @@ Universidad Tecnológica de Hermosillo · Creación de Videojuegos · Maestro: I
 3. Abre la carpeta en VS Code y da clic en **Go Live**. No abras `index.html` con doble clic: el juego necesita un servidor local.
 
 Phaser está en `lib/phaser.min.js` con una versión fija (4.2.1). No lo actualices sin acordarlo con el equipo.
+
+## 📸 Capturas
+
+
 
 ## Estructura
 
@@ -90,3 +108,4 @@ Para ver las cajas de colisión abre el juego con `?debug` al final de la URL.
 
 Motor: Phaser 4 (licencia MIT). Mapas: Tiled. Arte: Piskel, GIMP y Krita. Audio: BeepBox, jsfxr y Audacity.
 Arte, música y efectos originales del equipo. La portada del menú es la Figura 1 del GDD.
+
