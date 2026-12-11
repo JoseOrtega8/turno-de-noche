@@ -17,7 +17,8 @@ async def nivel(pg, js):
 
 async def entrar_nivel(pg):
     await pg.goto(URL); await pg.wait_for_timeout(2000)
-    await pg.keyboard.press('Enter'); await pg.wait_for_timeout(700)
+    await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)   # abre el panel de iniciales
+    await pg.keyboard.press('Enter'); await pg.wait_for_timeout(700)   # confirma (JUG por defecto)
     await pg.keyboard.press('Escape'); await pg.wait_for_timeout(1200)
 
 async def main():
@@ -35,6 +36,7 @@ async def main():
         reg('P-01', 'Abrir el juego por URL', 'Carga el menú sin errores en consola',
             f"Menú activo: {menu}; errores en consola: {len(errores)}", menu and not errores)
 
+        await pg.keyboard.press('Enter'); await pg.wait_for_timeout(300)
         await pg.keyboard.press('Enter'); await pg.wait_for_timeout(700)
         await pg.screenshot(path=f'{CAP}/02-intro.png')
         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(1200)

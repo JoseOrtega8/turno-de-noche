@@ -1,6 +1,8 @@
 // Valores de diseño tomados del GDD (secciones 4.4 a 4.14).
 // Si se quiere balancear el juego después de las pruebas beta, se cambia aquí y en ningún otro lado.
 
+export const VERSION = '1.1.0';
+
 export const ANCHO = 960;
 export const ALTO = 540;
 export const MOSAICO = 32;
@@ -72,5 +74,14 @@ export const RANGOS = [
   { rango: 'C', min: 3000 },
   { rango: 'D', min: 0 },
 ];
+
+// Integrantes para la pantalla de Créditos. Las fotos van en assets/img/equipo/ (cuadradas, PNG).
+export const EQUIPO = [
+  { clave: 'foto_federico',   foto: 'assets/img/equipo/federico.png',   nombre: 'Federico Antonio Gutierrez Amaya', rol: 'Núcleo del juego, repositorio y publicación' },
+  { clave: 'foto_luis',       foto: 'assets/img/equipo/luis.png',       nombre: 'Luis Angel Andrade Silva',         rol: 'Arte, animación y comportamiento de enemigos' },
+  { clave: 'foto_josecarlos', foto: 'assets/img/equipo/josecarlos.png', nombre: 'Jose Carlos Calles Ortega',        rol: 'Sistemas de juego y documentación' },
+  { clave: 'foto_joseramon',  foto: 'assets/img/equipo/joseramon.png',  nombre: 'Jose Ramon Ibarra Fontes',         rol: 'Niveles, música, efectos y pruebas' },
+];
+export const CURSO = { materia: 'Creación de Videojuegos', maestro: 'Iván Chenoweth', grupo: '10-2', escuela: 'Universidad Tecnológica de Hermosillo' };
 
 export const PROFUNDIDAD = { suelo: 0, charcos: 1, objetos: 5, personajes: 10, balas: 12, efectos: 20, techo: 30 };

@@ -9,6 +9,7 @@ import { HUD } from './scenes/HUD.js';
 import { Tienda } from './scenes/Tienda.js';
 import { Pausa } from './scenes/Pausa.js';
 import { GameOver, Victoria } from './scenes/Resultados.js';
+import { Creditos } from './scenes/Creditos.js';
 
 const debug = new URLSearchParams(location.search).has('debug');
 
@@ -22,7 +23,7 @@ const game = new Phaser.Game({
   scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
   physics: { default: 'arcade', arcade: { debug } },
   audio: { disableWebAudio: false },
-  scene: [Boot, Menu, Intro, Nivel1, HUD, Tienda, Pausa, GameOver, Victoria],
+  scene: [Boot, Menu, Intro, Nivel1, HUD, Tienda, Pausa, GameOver, Victoria, Creditos],
 });
 
 // M silencia música y efectos desde cualquier pantalla (CA-10)

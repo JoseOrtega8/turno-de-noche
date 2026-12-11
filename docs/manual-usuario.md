@@ -1,6 +1,6 @@
 # Manual de usuario — Turno de Noche
 
-*Gasolinera 24 h · Shooter 2D de supervivencia · Versión beta (Nivel 1)*
+*Gasolinera 24 h · Shooter 2D de supervivencia · Versión 1.1.0 (Nivel 1)*
 
 ![Pantalla de juego](capturas/00-avance.png)
 
@@ -12,10 +12,12 @@ Eres **Marco Ruiz**, el empleado del turno nocturno de una gasolinera en el desi
 
 **En línea:** abre <https://joseortega8.github.io/turno-de-noche/> en Chrome o Firefox de escritorio.
 
-**En tu computadora:**
-1. Instala Visual Studio Code con la extensión **Live Server**.
-2. Abre la carpeta del juego y da clic en **Go Live**.
-3. No abras `index.html` con doble clic: el juego necesita un servidor local para cargar el mapa y los sonidos.
+**Sin internet (paquete descargable):**
+1. Descarga `TurnoDeNoche-v1.1.0.zip` de la sección [Releases](https://github.com/JoseOrtega8/turno-de-noche/releases) del repositorio (o cópialo de la USB / disco).
+2. Descomprímelo (clic derecho → **Extraer todo**). No lo abras desde dentro del ZIP.
+3. Abre **`JUGAR.html`** con doble clic. No necesita instalar nada ni internet.
+
+**Para desarrollo (código fuente):** abre la carpeta del repositorio en Visual Studio Code y usa la extensión **Live Server** (botón **Go Live**). El `index.html` del repositorio sí necesita servidor; el que se abre con doble clic es el `JUGAR.html` del paquete.
 
 **Requisitos:** navegador moderno con WebGL 2, teclado y mouse, 8 GB de RAM y gráficos integrados.
 
@@ -35,7 +37,7 @@ Eres **Marco Ruiz**, el empleado del turno nocturno de una gasolinera en el desi
 
 ## 4. Pantallas
 
-**Menú:** **JUGAR** (o Enter) empieza la partida y **CONTROLES** muestra la tabla anterior.
+**Menú:** **JUGAR** (o Enter) pide tus **iniciales** (hasta 3 letras; Enter confirma, Esc cancela) y empieza la partida. **CONTROLES** muestra la tabla anterior y **CRÉDITOS** muestra a los integrantes del equipo con su foto y su rol.
 
 **Introducción:** cinco cuadros con el inicio de la historia. Clic o Espacio avanza y Esc la salta.
 
@@ -43,7 +45,7 @@ Eres **Marco Ruiz**, el empleado del turno nocturno de una gasolinera en el desi
 
 | Zona | Qué muestra |
 |---|---|
-| Arriba a la izquierda | Vidas (círculos rojos) y barra de salud |
+| Arriba a la izquierda | Vidas (círculos rojos), barra de salud e iniciales del jugador |
 | Arriba al centro | Oleada actual, hora de la noche y cuenta regresiva para la siguiente oleada |
 | Arriba a la derecha | Puntos y pesos ($) |
 | Abajo a la izquierda | Armas: la marcada en amarillo es la actual; se ve cargador / reserva |
@@ -52,7 +54,7 @@ Eres **Marco Ruiz**, el empleado del turno nocturno de una gasolinera en el desi
 
 **Pausa:** Continuar, Reiniciar nivel o Volver al menú.
 
-**Game Over / Victoria:** muestran el desglose del puntaje y el rango (S, A, B, C o D).
+**Game Over / Victoria:** muestran las iniciales del jugador, el desglose del puntaje y el rango (S, A, B, C o D).
 
 ## 5. Cómo se juega
 
@@ -141,7 +143,7 @@ Rangos: **S** 12 000 o más · **A** 9 000 · **B** 6 000 · **C** 3 000 · **D*
 
 | Problema | Solución |
 |---|---|
-| Pantalla negra o no carga | Ábrelo con Live Server o desde GitHub Pages, no con doble clic |
+| Cuadros verdes o no carga | Abre `JUGAR.html` del paquete (no `index.html` del código fuente), o juega en línea. Si lo abriste dentro del ZIP, primero descomprímelo |
 | No hay sonido | Haz clic en la página (el navegador bloquea el audio hasta que interactúas) y revisa que no esté silenciado con M |
 | Se ve borroso o muy chico | El juego se ajusta a la ventana; usa pantalla completa con F11 |
 

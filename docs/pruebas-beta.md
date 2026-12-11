@@ -111,3 +111,18 @@ python -m http.server 8765
 pip install playwright && playwright install chromium
 python pruebas/pruebas_beta.py http://localhost:8765/ docs/capturas
 ```
+
+---
+
+## 4. Re-ejecución en la versión final 1.1.0
+
+**Fecha:** 10 de diciembre de 2026 · **Navegador:** Chromium (Playwright), 960 × 540.
+
+Se volvieron a correr los 14 casos con `pruebas/pruebas_beta.py` después de agregar las iniciales del jugador, la pantalla de Créditos y el paquete descargable. El script se ajustó para confirmar las iniciales (un Enter extra antes de la introducción).
+
+| Resultado | Detalle |
+|---|---|
+| **14 de 14 casos pasan** | P-01 a P-14 con los mismos valores esperados que en la beta |
+| Paquete con doble clic | `JUGAR.html` del ZIP abierto como `file://`: menú, nivel, audio, mapa y fotos cargan con 0 errores en consola |
+| Versión web | `index.html` servido por HTTP: 0 errores en consola |
+| Créditos | Las fotos se recortan al centro sin deformarse (probado con imágenes horizontales y verticales) |
