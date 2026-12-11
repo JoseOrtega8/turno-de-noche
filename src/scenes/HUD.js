@@ -33,6 +33,8 @@ export class HUD extends Phaser.Scene {
     // D y E: puntos y pesos
     this.txtPuntos = this.add.text(ANCHO - 16, 10, '', { ...T.hud, fontSize: '20px' }).setOrigin(1, 0);
     this.txtPesos = this.add.text(ANCHO - 16, 36, '', { ...T.hudAmarillo, fontSize: '18px' }).setOrigin(1, 0);
+    // iniciales del jugador, para identificar la partida en los videos
+    this.add.text(16, 66, `JUGADOR: ${this.registry.get('iniciales') || 'JUG'}`, { ...T.hud, fontSize: '13px', color: '#d8d0e8' });
     this.txtSilencio = this.add.text(ANCHO - 16, 66, 'SILENCIO (M)', { ...T.hud, fontSize: '12px', color: '#ff9a9a' }).setOrigin(1, 0).setVisible(this.sound.mute);
 
     // F: armas

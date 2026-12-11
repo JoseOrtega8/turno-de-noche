@@ -1,5 +1,6 @@
 (() => {
   // src/config.js
+  var VERSION = "1.1.0";
   var ANCHO = 960;
   var ALTO = 540;
   var MOSAICO = 32;
@@ -63,6 +64,13 @@
     { rango: "C", min: 3e3 },
     { rango: "D", min: 0 }
   ];
+  var EQUIPO = [
+    { clave: "foto_federico", foto: "assets/img/equipo/federico.png", nombre: "Federico Antonio Gutierrez Amaya", rol: "N\xFAcleo del juego, repositorio y publicaci\xF3n" },
+    { clave: "foto_luis", foto: "assets/img/equipo/luis.png", nombre: "Luis Angel Andrade Silva", rol: "Arte, animaci\xF3n y comportamiento de enemigos" },
+    { clave: "foto_josecarlos", foto: "assets/img/equipo/josecarlos.png", nombre: "Jose Carlos Calles Ortega", rol: "Sistemas de juego y documentaci\xF3n" },
+    { clave: "foto_joseramon", foto: "assets/img/equipo/joseramon.png", nombre: "Jose Ramon Ibarra Fontes", rol: "Niveles, m\xFAsica, efectos y pruebas" }
+  ];
+  var CURSO = { materia: "Creaci\xF3n de Videojuegos", maestro: "Iv\xE1n Chenoweth", grupo: "10-2", escuela: "Universidad Tecnol\xF3gica de Hermosillo" };
   var PROFUNDIDAD = { suelo: 0, charcos: 1, objetos: 5, personajes: 10, balas: 12, efectos: 20, techo: 30 };
 
   // src/systems/Eventos.js
@@ -87,6 +95,16 @@
   };
   var bus = new Phaser.Events.EventEmitter();
 
+  // src/recursos.js
+  var EMB = typeof window !== "undefined" && window.RECURSOS || null;
+  var EMBEBIDO = !!EMB;
+  function ruta(url) {
+    return EMB && EMB[url] ? EMB[url] : url;
+  }
+  function datosOruta(url) {
+    return EMB && EMB[url] ? EMB[url] : url;
+  }
+
   // src/systems/Audio.js
   var SONIDOS = [
     "disparo",
@@ -108,7 +126,7 @@
   var Audio = class {
     static cargar(scene) {
       for (const s of [...SONIDOS, ...MUSICAS]) {
-        scene.load.audio(s, [`assets/audio/${s}.ogg`, `assets/audio/${s}.mp3`]);
+        scene.load.audio(s, EMBEBIDO ? [ruta(`assets/audio/${s}.mp3`)] : [`assets/audio/${s}.ogg`, `assets/audio/${s}.mp3`]);
       }
     }
     static efecto(scene, clave, config = {}) {
@@ -175,9 +193,9 @@
       });
       const img = "assets/img/";
       for (const s of ["marco", "caminante", "corredor", "hinchado", "lupe"]) {
-        this.load.spritesheet(s, `${img}${s}.png`, { frameWidth: 32, frameHeight: 32 });
+        this.load.spritesheet(s, ruta(`${img}${s}.png`), { frameWidth: 32, frameHeight: 32 });
       }
-      this.load.spritesheet("explosion", `${img}explosion.png`, { frameWidth: 96, frameHeight: 96 });
+      this.load.spritesheet("explosion", ruta(`${img}explosion.png`), { frameWidth: 96, frameHeight: 96 });
       for (const s of [
         "tileset",
         "bomba",
@@ -197,9 +215,10 @@
         "ico_pistola",
         "ico_escopeta"
       ]) {
-        this.load.image(s, `${img}${s}.png`);
+        this.load.image(s, ruta(`${img}${s}.png`));
       }
-      this.load.tilemapTiledJSON("nivel1", "assets/maps/nivel1.json");
+      for (const m of EQUIPO) this.load.image(m.clave, ruta(m.foto));
+      this.load.tilemapTiledJSON("nivel1", datosOruta("assets/maps/nivel1.json"));
       Audio.cargar(this);
     }
     create() {
@@ -237,26 +256,98 @@
   }
 
   // src/scenes/Menu.js
+  var CLAVE_INICIALES = "turnoDeNoche.iniciales";
+  function leerIniciales() {
+    try {
+      return localStorage.getItem(CLAVE_INICIALES) || "";
+    } catch (e) {
+      return "";
+    }
+  }
+  function guardarIniciales(ini) {
+    try {
+      localStorage.setItem(CLAVE_INICIALES, ini);
+    } catch (e) {
+    }
+  }
   var Menu = class extends Phaser.Scene {
     constructor() {
       super("Menu");
     }
     create() {
+      this.saliendo = false;
+      this.panel = null;
       this.add.image(ANCHO / 2, ALTO / 2, "portada").setDisplaySize(ANCHO, ALTO);
       this.add.rectangle(ANCHO / 2, ALTO - 38, ANCHO, 76, 854548, 0.8);
-      boton(this, ANCHO / 2 - 300, ALTO - 44, "JUGAR", () => this.jugar(), 200);
-      boton(this, ANCHO / 2 - 85, ALTO - 44, "CONTROLES", () => this.mostrarControles(), 200);
-      this.add.text(ANCHO / 2 + 20, ALTO - 56, "Enter para jugar  \xB7  M silencia el audio", T.chico);
-      this.add.text(ANCHO / 2 + 20, ALTO - 34, "Versi\xF3n beta \xB7 Nivel 1: La gasolinera", { ...T.chico, fontSize: "12px", color: "#a89bc0" });
-      this.input.keyboard.once("keydown-ENTER", () => this.jugar());
+      boton(this, 110, ALTO - 44, "JUGAR", () => this.pedirIniciales(), 170);
+      boton(this, 290, ALTO - 44, "CONTROLES", () => this.mostrarControles(), 170);
+      boton(this, 470, ALTO - 44, "CR\xC9DITOS", () => this.irACreditos(), 170);
+      this.add.text(574, ALTO - 56, "Enter para jugar  \xB7  M silencia el audio", T.chico);
+      this.add.text(574, ALTO - 34, `Versi\xF3n ${VERSION} \xB7 Nivel 1: La gasolinera`, { ...T.chico, fontSize: "12px", color: "#a89bc0" });
+      this.input.keyboard.on("keydown-ENTER", () => {
+        if (!this.panel) this.pedirIniciales();
+      });
       if (this.sound.locked) this.sound.once("unlocked", () => Audio.musica(this, "musica_menu"));
       else Audio.musica(this, "musica_menu");
+    }
+    /** Panel de iniciales: hasta 3 letras o números. Enter confirma, Esc cancela. */
+    pedirIniciales() {
+      if (this.panel || this.saliendo) return;
+      let ini = leerIniciales();
+      const g = this.add.container(ANCHO / 2, ALTO / 2 - 30);
+      const fondo = this.add.rectangle(0, 0, 460, 250, 1314591, 0.96).setStrokeStyle(3, 16766023).setInteractive();
+      const titulo = this.add.text(0, -90, "INICIALES DEL JUGADOR", { ...T.subtitulo, color: "#ffd447" }).setOrigin(0.5);
+      const casillas = [-70, 0, 70].map((x) => this.add.rectangle(x, -10, 56, 70, 2300467).setStrokeStyle(2, 16777215));
+      const letras = [-70, 0, 70].map((x) => this.add.text(x, -10, "", { fontFamily: FUENTE, fontSize: "44px", fontStyle: "bold", color: "#ffffff" }).setOrigin(0.5));
+      const ayuda = this.add.text(0, 52, "Escribe hasta 3 letras  \xB7  Retroceso borra", T.chico).setOrigin(0.5);
+      const ayuda2 = this.add.text(0, 76, "Enter: jugar  \xB7  Esc: cancelar", { ...T.chico, color: "#ffd447" }).setOrigin(0.5);
+      g.add([fondo, titulo, ...casillas, ...letras, ayuda, ayuda2]);
+      this.panel = g;
+      const pintar = () => letras.forEach((t, i) => {
+        t.setText(ini[i] || "");
+        casillas[i].setStrokeStyle(2, i === Math.min(ini.length, 2) ? 16766023 : 16777215);
+      });
+      pintar();
+      const alTeclear = (e) => {
+        if (/^[a-zA-Z0-9ñÑ]$/.test(e.key) && ini.length < 3) {
+          ini += e.key.toUpperCase();
+          pintar();
+          Audio.efecto(this, "clic", { volume: 0.3 });
+        } else if (e.key === "Backspace") {
+          ini = ini.slice(0, -1);
+          pintar();
+        } else if (e.key === "Enter") {
+          confirmar();
+        } else if (e.key === "Escape") {
+          cerrar();
+        }
+      };
+      const cerrar = () => {
+        this.input.keyboard.off("keydown", alTeclear);
+        g.destroy();
+        this.time.delayedCall(50, () => {
+          this.panel = null;
+        });
+      };
+      const confirmar = () => {
+        guardarIniciales(ini);
+        this.registry.set("iniciales", ini || "JUG");
+        this.input.keyboard.off("keydown", alTeclear);
+        this.jugar();
+      };
+      this.time.delayedCall(0, () => this.input.keyboard.on("keydown", alTeclear));
     }
     jugar() {
       if (this.saliendo) return;
       this.saliendo = true;
       this.cameras.main.fadeOut(400, 0, 0, 0);
       this.cameras.main.once("camerafadeoutcomplete", () => this.scene.start("Intro"));
+    }
+    irACreditos() {
+      if (this.panel || this.saliendo) return;
+      this.saliendo = true;
+      this.cameras.main.fadeOut(300, 0, 0, 0);
+      this.cameras.main.once("camerafadeoutcomplete", () => this.scene.start("Creditos"));
     }
     mostrarControles() {
       if (this.panel) return;
@@ -1735,6 +1826,7 @@
       this.txtCuenta = this.add.text(ANCHO / 2, 44, "", { ...T.hud, fontSize: "15px", color: "#7fe9ff" }).setOrigin(0.5);
       this.txtPuntos = this.add.text(ANCHO - 16, 10, "", { ...T.hud, fontSize: "20px" }).setOrigin(1, 0);
       this.txtPesos = this.add.text(ANCHO - 16, 36, "", { ...T.hudAmarillo, fontSize: "18px" }).setOrigin(1, 0);
+      this.add.text(16, 66, `JUGADOR: ${this.registry.get("iniciales") || "JUG"}`, { ...T.hud, fontSize: "13px", color: "#d8d0e8" });
       this.txtSilencio = this.add.text(ANCHO - 16, 66, "SILENCIO (M)", { ...T.hud, fontSize: "12px", color: "#ff9a9a" }).setOrigin(1, 0).setVisible(this.sound.mute);
       this.ranuras = ["llave", "pistola", "escopeta"].map((arma, i) => {
         const x = 16 + i * 112, y = ALTO - 66;
@@ -1941,6 +2033,7 @@
   };
 
   // src/scenes/Resultados.js
+  var scene_ini = (scene) => scene.registry.get("iniciales") || "JUG";
   function rango(total) {
     return RANGOS.find((r) => total >= r.min).rango;
   }
@@ -1968,7 +2061,7 @@
       this.add.image(ANCHO / 2, ALTO / 2, "portada").setDisplaySize(ANCHO, ALTO).setTint(4465186);
       this.add.rectangle(ANCHO / 2, ALTO / 2, 560, 500, 854548, 0.9).setStrokeStyle(3, 13774896);
       this.add.text(ANCHO / 2, 50, "GAME OVER", { ...T.titulo, color: "#ff5050", stroke: "#2a0000" }).setOrigin(0.5);
-      this.add.text(ANCHO / 2, 92, `Marco no aguant\xF3 el turno \xB7 ${data.tiempo} s \xB7 rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
+      this.add.text(ANCHO / 2, 92, `Jugador ${scene_ini(this)} \xB7 Marco no aguant\xF3 el turno \xB7 ${data.tiempo} s \xB7 rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
       tablaDesglose(this, ANCHO / 2, 116, data.desglose, data.total);
       boton(this, ANCHO / 2 - 140, ALTO - 44, "REINTENTAR NIVEL", () => this.scene.start("Nivel1", { puntajePrevio: data.puntajePrevio }), 250);
       boton(this, ANCHO / 2 + 140, ALTO - 44, "VOLVER AL MEN\xDA", () => this.scene.start("Menu"), 250);
@@ -1985,11 +2078,74 @@
       this.add.image(ANCHO / 2, ALTO / 2, "portada").setDisplaySize(ANCHO, ALTO).setTint(8943530);
       this.add.rectangle(ANCHO / 2, ALTO / 2, 560, 510, 854548, 0.9).setStrokeStyle(3, 16766023);
       this.add.text(ANCHO / 2, 46, "\xA1NIVEL 1 COMPLETADO!", { ...T.titulo, fontSize: "40px" }).setOrigin(0.5);
-      this.add.text(ANCHO / 2, 84, `Aguantaste hasta las 2:00 AM \xB7 ${data.tiempo} s \xB7 ${data.vidas} vidas \xB7 rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
+      this.add.text(ANCHO / 2, 84, `Jugador ${scene_ini(this)} \xB7 Aguantaste hasta las 2:00 AM \xB7 ${data.tiempo} s \xB7 ${data.vidas} vidas \xB7 rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
       const y = tablaDesglose(this, ANCHO / 2, 108, data.desglose, data.total);
       this.add.text(ANCHO / 2, Math.min(y + 4, ALTO - 84), "Continuar\xE1: Nivel 2 \xABLa carretera\xBB y Nivel 3 \xABLa pipa\xBB (versi\xF3n completa)", { ...T.chico, color: "#7fe9ff" }).setOrigin(0.5);
       boton(this, ANCHO / 2 - 140, ALTO - 44, "JUGAR DE NUEVO", () => this.scene.start("Nivel1"), 250);
       boton(this, ANCHO / 2 + 140, ALTO - 44, "VOLVER AL MEN\xDA", () => this.scene.start("Menu"), 250);
+    }
+  };
+
+  // src/scenes/Creditos.js
+  var LADO = 132;
+  var Creditos = class extends Phaser.Scene {
+    constructor() {
+      super("Creditos");
+    }
+    create() {
+      this.cameras.main.fadeIn(400);
+      Audio.musica(this, "musica_menu");
+      this.add.image(ANCHO / 2, ALTO / 2, "portada").setDisplaySize(ANCHO, ALTO).setTint(3813205);
+      this.add.rectangle(ANCHO / 2, ALTO / 2, ANCHO - 40, ALTO - 30, 854548, 0.85).setStrokeStyle(3, 16766023);
+      this.add.text(ANCHO / 2, 44, "CR\xC9DITOS", { ...T.titulo, fontSize: "40px" }).setOrigin(0.5);
+      this.add.text(ANCHO / 2, 80, `Turno de Noche \u2014 Gasolinera 24 h \xB7 versi\xF3n ${VERSION}`, T.chico).setOrigin(0.5);
+      const paso = (ANCHO - 80) / EQUIPO.length;
+      EQUIPO.forEach((m, i) => {
+        const x = 40 + paso * i + paso / 2;
+        const y = 186;
+        this.add.rectangle(x, y, LADO + 8, LADO + 8, 16766023);
+        this.foto(m.clave, x, y);
+        this.add.text(x, y + LADO / 2 + 14, m.nombre, {
+          fontFamily: FUENTE,
+          fontSize: "16px",
+          fontStyle: "bold",
+          color: "#ffffff",
+          align: "center",
+          wordWrap: { width: paso - 20 }
+        }).setOrigin(0.5, 0);
+        this.add.text(x, y + LADO / 2 + 58, m.rol, {
+          fontFamily: FUENTE,
+          fontSize: "13px",
+          color: "#ffd447",
+          align: "center",
+          wordWrap: { width: paso - 24 }
+        }).setOrigin(0.5, 0);
+      });
+      const lineas = [
+        `${CURSO.materia} \xB7 Maestro: ${CURSO.maestro} \xB7 Grupo ${CURSO.grupo}`,
+        CURSO.escuela,
+        "Motor: Phaser 4.2.1 (MIT) \xB7 Mapas: Tiled \xB7 Arte: Piskel, GIMP y Krita \xB7 Audio: BeepBox, jsfxr y Audacity",
+        "Arte, m\xFAsica y efectos de sonido originales del equipo"
+      ];
+      lineas.forEach((l, i) => this.add.text(ANCHO / 2, 384 + i * 22, l, { ...T.chico, color: i < 2 ? "#ffffff" : "#c8bfdc" }).setOrigin(0.5));
+      boton(this, ANCHO / 2, ALTO - 44, "VOLVER AL MEN\xDA", () => this.volver(), 240);
+      this.input.keyboard.once("keydown-ESC", () => this.volver());
+      this.input.keyboard.once("keydown-ENTER", () => this.volver());
+    }
+    /** Coloca la foto recortada al centro en un cuadro de LADO × LADO. */
+    foto(clave, x, y) {
+      if (!this.textures.exists(clave)) return;
+      const img = this.add.image(x, y, clave);
+      const w = img.width, h = img.height;
+      const lado = Math.min(w, h);
+      img.setCrop((w - lado) / 2, (h - lado) / 2, lado, lado);
+      img.setScale(LADO / lado);
+    }
+    volver() {
+      if (this.saliendo) return;
+      this.saliendo = true;
+      this.cameras.main.fadeOut(300);
+      this.cameras.main.once("camerafadeoutcomplete", () => this.scene.start("Menu"));
     }
   };
 
@@ -2005,7 +2161,7 @@
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     physics: { default: "arcade", arcade: { debug } },
     audio: { disableWebAudio: false },
-    scene: [Boot, Menu, Intro, Nivel1, HUD, Tienda2, Pausa, GameOver, Victoria]
+    scene: [Boot, Menu, Intro, Nivel1, HUD, Tienda2, Pausa, GameOver, Victoria, Creditos]
   });
   window.addEventListener("keydown", (e) => {
     if (e.code === "KeyM" && !e.repeat) Audio.alternarSilencio(game);

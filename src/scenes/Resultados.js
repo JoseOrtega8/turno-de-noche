@@ -3,6 +3,8 @@ import { ANCHO, ALTO, RANGOS } from '../config.js';
 import { Audio } from '../systems/Audio.js';
 import { T, FUENTE, boton } from './estilos.js';
 
+const scene_ini = (scene) => scene.registry.get('iniciales') || 'JUG';
+
 export function rango(total) {
   return RANGOS.find(r => total >= r.min).rango;
 }
@@ -31,7 +33,7 @@ export class GameOver extends Phaser.Scene {
     this.add.image(ANCHO / 2, ALTO / 2, 'portada').setDisplaySize(ANCHO, ALTO).setTint(0x442222);
     this.add.rectangle(ANCHO / 2, ALTO / 2, 560, 500, 0x0d0a14, 0.9).setStrokeStyle(3, 0xd23030);
     this.add.text(ANCHO / 2, 50, 'GAME OVER', { ...T.titulo, color: '#ff5050', stroke: '#2a0000' }).setOrigin(0.5);
-    this.add.text(ANCHO / 2, 92, `Marco no aguantó el turno · ${data.tiempo} s · rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
+    this.add.text(ANCHO / 2, 92, `Jugador ${scene_ini(this)} · Marco no aguantó el turno · ${data.tiempo} s · rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
     tablaDesglose(this, ANCHO / 2, 116, data.desglose, data.total);
     boton(this, ANCHO / 2 - 140, ALTO - 44, 'REINTENTAR NIVEL', () => this.scene.start('Nivel1', { puntajePrevio: data.puntajePrevio }), 250);
     boton(this, ANCHO / 2 + 140, ALTO - 44, 'VOLVER AL MENÚ', () => this.scene.start('Menu'), 250);
@@ -48,7 +50,7 @@ export class Victoria extends Phaser.Scene {
     this.add.image(ANCHO / 2, ALTO / 2, 'portada').setDisplaySize(ANCHO, ALTO).setTint(0x8877aa);
     this.add.rectangle(ANCHO / 2, ALTO / 2, 560, 510, 0x0d0a14, 0.9).setStrokeStyle(3, 0xffd447);
     this.add.text(ANCHO / 2, 46, '¡NIVEL 1 COMPLETADO!', { ...T.titulo, fontSize: '40px' }).setOrigin(0.5);
-    this.add.text(ANCHO / 2, 84, `Aguantaste hasta las 2:00 AM · ${data.tiempo} s · ${data.vidas} vidas · rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
+    this.add.text(ANCHO / 2, 84, `Jugador ${scene_ini(this)} · Aguantaste hasta las 2:00 AM · ${data.tiempo} s · ${data.vidas} vidas · rango ${rango(data.total)}`, T.chico).setOrigin(0.5);
     const y = tablaDesglose(this, ANCHO / 2, 108, data.desglose, data.total);
     this.add.text(ANCHO / 2, Math.min(y + 4, ALTO - 84), 'Continuará: Nivel 2 «La carretera» y Nivel 3 «La pipa» (versión completa)', { ...T.chico, color: '#7fe9ff' }).setOrigin(0.5);
     boton(this, ANCHO / 2 - 140, ALTO - 44, 'JUGAR DE NUEVO', () => this.scene.start('Nivel1'), 250);

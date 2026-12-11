@@ -1,6 +1,7 @@
 // Envoltura del audio: nunca truena si el navegador bloquea la reproducción automática (CA-10)
 // y permite silenciar todo con M (CA-10, P-13).
 import { bus, EV } from './Eventos.js';
+import { ruta, EMBEBIDO } from '../recursos.js';
 
 export const SONIDOS = ['disparo', 'clic', 'llave', 'impacto', 'grunido', 'explosion', 'recoger',
   'compra', 'error', 'dano', 'vidaPerdida', 'sirena', 'aviso'];
@@ -11,7 +12,8 @@ const VOL = { disparo: 0.5, explosion: 0.8, grunido: 0.5, sirena: 0.5, clic: 0.6
 export class Audio {
   static cargar(scene) {
     for (const s of [...SONIDOS, ...MUSICAS]) {
-      scene.load.audio(s, [`assets/audio/${s}.ogg`, `assets/audio/${s}.mp3`]);
+      // embebido solo va el MP3, que todos los navegadores reproducen
+      scene.load.audio(s, EMBEBIDO ? [ruta(`assets/audio/${s}.mp3`)] : [`assets/audio/${s}.ogg`, `assets/audio/${s}.mp3`]);
     }
   }
 
