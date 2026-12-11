@@ -94,7 +94,7 @@ Cada integrante grabó una partida completa. Sus iniciales aparecen en el HUD y 
 |---|---|---|
 | Federico Antonio Gutierrez Amaya | FGA | _pendiente_ |
 | Luis Angel Andrade Silva | LAA | _pendiente_ |
-| Jose Carlos Calles Ortega | JCC | _pendiente_ |
+| Jose Carlos Calles Ortega | JCC | [](https://youtu.be/fTDWmJkfVa0) |
 | Jose Ramon Ibarra Fontes | JRI | _pendiente_ |
 
 **Video general del equipo** (con la pantalla de Créditos): _pendiente_
